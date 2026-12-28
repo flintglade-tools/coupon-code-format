@@ -5,6 +5,6 @@
     {"step": "defineWpConfigConsts", "consts": {"WP_DEBUG": true, "WP_DEBUG_DISPLAY": true}},
     {"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": "woocommerce"}, "options": {"activate": true}},
     {"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": "coupon-generator-for-woocommerce"}, "options": {"activate": true}},
-    {"step": "activatePlugin", "pluginPath": "coupon-code-format-for-woocommerce/coupon-code-format.php"}
+    {"step": "activatePlugin", "pluginPath": "vouchsmith-coupon-codes-for-woocommerce/vouchsmith-coupon-codes-for-woocommerce.php"}
   ]
 }

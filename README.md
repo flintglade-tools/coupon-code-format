@@ -1,4 +1,4 @@
-# Coupon Code Format for WooCommerce
+# Vouchsmith Coupon Codes for WooCommerce
 
 Choose the prefix, length and characters of the coupon codes WooCommerce makes. It works with the "Generate coupon code" button on WooCommerce's coupon page and with bulk codes from [Coupon Generator for WooCommerce](https://wordpress.org/plugins/coupon-generator-for-woocommerce/).
 

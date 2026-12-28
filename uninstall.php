@@ -2,7 +2,7 @@
 /**
  * Remove the saved format when the plugin is deleted.
  *
- * @package Coupon_Code_Format
+ * @package Vouchsmith_Coupon_Codes
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

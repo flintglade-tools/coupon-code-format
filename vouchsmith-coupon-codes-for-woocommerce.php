@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Coupon Code Format for WooCommerce
+ * Plugin Name:       Vouchsmith Coupon Codes for WooCommerce
  * Plugin URI:        https://github.com/flintglade-tools/coupon-code-format
  * Description:       Choose the prefix, length and characters of the coupon codes WooCommerce makes, including codes made in bulk with Coupon Generator for WooCommerce.
  * Version:           1.0.0
@@ -12,9 +12,9 @@
  * Author URI:        https://flintglade.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       coupon-code-format-for-woocommerce
+ * Text Domain:       vouchsmith-coupon-codes-for-woocommerce
  *
- * @package Coupon_Code_Format
+ * @package Vouchsmith_Coupon_Codes
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,10 +28,10 @@ const FLINTCCF_OPTION = 'flintccf_format';
  */
 function flintccf_charsets() {
 	return array(
-		'clear'   => array( __( 'Letters and numbers, without 0 O 1 I L', 'coupon-code-format-for-woocommerce' ), 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' ),
-		'all'     => array( __( 'All letters and numbers', 'coupon-code-format-for-woocommerce' ), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' ),
-		'letters' => array( __( 'Letters only', 'coupon-code-format-for-woocommerce' ), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' ),
-		'numbers' => array( __( 'Numbers only', 'coupon-code-format-for-woocommerce' ), '0123456789' ),
+		'clear'   => array( __( 'Letters and numbers, without 0 O 1 I L', 'vouchsmith-coupon-codes-for-woocommerce' ), 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' ),
+		'all'     => array( __( 'All letters and numbers', 'vouchsmith-coupon-codes-for-woocommerce' ), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' ),
+		'letters' => array( __( 'Letters only', 'vouchsmith-coupon-codes-for-woocommerce' ), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' ),
+		'numbers' => array( __( 'Numbers only', 'vouchsmith-coupon-codes-for-woocommerce' ), '0123456789' ),
 	);
 }
 
@@ -198,26 +198,26 @@ function flintccf_fields( $format, $name ) {
 	}
 	return array(
 		'prefix'  => array(
-			'label'   => __( 'Prefix', 'coupon-code-format-for-woocommerce' ),
+			'label'   => __( 'Prefix', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => $text( 'prefix' ),
-			'help'    => __( 'Letters, numbers, hyphens and underscores, such as SPRING-', 'coupon-code-format-for-woocommerce' ),
+			'help'    => __( 'Letters, numbers, hyphens and underscores, such as SPRING-', 'vouchsmith-coupon-codes-for-woocommerce' ),
 		),
 		'length'  => array(
-			'label'   => __( 'Random characters', 'coupon-code-format-for-woocommerce' ),
+			'label'   => __( 'Random characters', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => $number( 'length', 4, 32 ),
-			'help'    => __( 'Shorter codes are easier to guess. 8 or more is safer for valuable coupons.', 'coupon-code-format-for-woocommerce' ),
+			'help'    => __( 'Shorter codes are easier to guess. 8 or more is safer for valuable coupons.', 'vouchsmith-coupon-codes-for-woocommerce' ),
 		),
 		'charset' => array(
-			'label'   => __( 'Made from', 'coupon-code-format-for-woocommerce' ),
+			'label'   => __( 'Made from', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => sprintf( '<select id="flintccf_charset" name="%s[charset]">%s</select>', esc_attr( $name ), $options ),
 		),
 		'group'   => array(
-			'label'   => __( 'Hyphen after every', 'coupon-code-format-for-woocommerce' ),
+			'label'   => __( 'Hyphen after every', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => $number( 'group', 0, 16 ),
-			'help'    => __( 'random characters. 0 for no hyphens. This applies to codes made in bulk.', 'coupon-code-format-for-woocommerce' ),
+			'help'    => __( 'random characters. 0 for no hyphens. This applies to codes made in bulk.', 'vouchsmith-coupon-codes-for-woocommerce' ),
 		),
 		'suffix'  => array(
-			'label'   => __( 'Suffix', 'coupon-code-format-for-woocommerce' ),
+			'label'   => __( 'Suffix', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => $text( 'suffix' ),
 		),
 	);
@@ -252,8 +252,8 @@ add_action(
 		global $admin_page_hooks;
 		add_submenu_page(
 			isset( $admin_page_hooks['woocommerce-marketing'] ) ? 'woocommerce-marketing' : 'woocommerce',
-			__( 'Coupon code format', 'coupon-code-format-for-woocommerce' ),
-			__( 'Coupon code format', 'coupon-code-format-for-woocommerce' ),
+			__( 'Coupon code format', 'vouchsmith-coupon-codes-for-woocommerce' ),
+			__( 'Coupon code format', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'manage_woocommerce',
 			'coupon-code-format',
 			'flintccf_page'
@@ -283,7 +283,7 @@ add_filter(
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	static function ( $links ) {
-		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=coupon-code-format' ) ), esc_html__( 'Settings', 'coupon-code-format-for-woocommerce' ) ) );
+		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=coupon-code-format' ) ), esc_html__( 'Settings', 'vouchsmith-coupon-codes-for-woocommerce' ) ) );
 		return $links;
 	}
 );
@@ -295,11 +295,11 @@ function flintccf_page() {
 	$format = flintccf_saved();
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Coupon code format', 'coupon-code-format-for-woocommerce' ); ?></h1>
+		<h1><?php esc_html_e( 'Coupon code format', 'vouchsmith-coupon-codes-for-woocommerce' ); ?></h1>
 		<?php settings_errors(); ?>
 		<p>
-			<?php esc_html_e( 'WooCommerce uses this format when you press "Generate coupon code" on a coupon.', 'coupon-code-format-for-woocommerce' ); ?>
-			<?php esc_html_e( 'Coupon Generator for WooCommerce starts from it too, and you can change it there for each batch.', 'coupon-code-format-for-woocommerce' ); ?>
+			<?php esc_html_e( 'WooCommerce uses this format when you press "Generate coupon code" on a coupon.', 'vouchsmith-coupon-codes-for-woocommerce' ); ?>
+			<?php esc_html_e( 'Coupon Generator for WooCommerce starts from it too, and you can change it there for each batch.', 'vouchsmith-coupon-codes-for-woocommerce' ); ?>
 		</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'flintccf' ); ?>
@@ -316,7 +316,7 @@ function flintccf_page() {
 					</tr>
 				<?php endforeach; ?>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Example made in bulk', 'coupon-code-format-for-woocommerce' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Example made in bulk', 'vouchsmith-coupon-codes-for-woocommerce' ); ?></th>
 					<td><code><?php echo esc_html( flintccf_code( $format ) ); ?></code></td>
 				</tr>
 			</table>

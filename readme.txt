@@ -1,6 +1,6 @@
-=== Coupon Code Format for WooCommerce ===
+=== Vouchsmith Coupon Codes for WooCommerce ===
 Contributors: flintglade
-Tags: woocommerce, coupons, coupon code, coupon prefix, bulk coupons
+Tags: woocommerce, coupons, coupon code, bulk coupons, voucher
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -50,6 +50,12 @@ The bulk generator turns those into other characters when it saves the coupon, s
 = Are the codes case-sensitive? =
 
 No. WooCommerce treats SPRING-7KQP and spring-7kqp as the same coupon.
+
+== Screenshots ==
+
+1. The settings page, with an example of a code.
+2. The same choices for one batch in Coupon Generator for WooCommerce.
+3. The "Generate coupon code" button on WooCommerce's coupon page.
 
 == Changelog ==
 
