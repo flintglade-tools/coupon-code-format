@@ -316,7 +316,7 @@ function flintccf_page() {
 					</tr>
 				<?php endforeach; ?>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Example', 'coupon-code-format-for-woocommerce' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Example made in bulk', 'coupon-code-format-for-woocommerce' ); ?></th>
 					<td><code><?php echo esc_html( flintccf_code( $format ) ); ?></code></td>
 				</tr>
 			</table>
