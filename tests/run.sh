@@ -12,6 +12,9 @@ for i in $(seq 180); do
   sleep 2
 done
 cat "$log"
+if [ -n "$SHOTS" ]; then
+  node tests/shots.js "$SHOTS"
+fi
 out=$(curl -sS -L -b '' -m 600 http://127.0.0.1:9473/wp-content/plugins/coupon-code-format-for-woocommerce/tests/test.php)
 echo "$out"
 grep -q '^all passed$' <<<"$out"

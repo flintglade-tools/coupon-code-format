@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {wp: latest, php: '8.3'}
+          - {wp: latest, php: '8.3', shots: shots}
           - {wp: latest, php: '8.5'}
           - {wp: latest, php: '7.4'}
     steps:
@@ -21,5 +21,10 @@ jobs:
       - uses: actions/setup-node@v6
         with: {node-version: 24}
       - run: npm install -g --no-audit --no-fund @wp-playground/cli
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+        if: matrix.shots
       - run: tests/run.sh
-        env: {WP: '${{ matrix.wp }}', PHPV: '${{ matrix.php }}'}
+        env: {WP: '${{ matrix.wp }}', PHPV: '${{ matrix.php }}', SHOTS: '${{ matrix.shots }}'}
+      - uses: actions/upload-artifact@v5
+        if: matrix.shots && !cancelled()
+        with: {name: screenshots, path: shots}

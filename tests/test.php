@@ -59,7 +59,7 @@ check( 'the button on the coupon page', 'VIP' === apply_filters( 'woocommerce_co
 ob_start();
 do_action( 'woocommerce_coupon_generator_coupon_options' );
 $html = ob_get_clean();
-check( 'fields on the generator page', 5 === substr_count( $html, 'name="flintccf[' ) && false !== strpos( $html, 'value="VIP"' ) && false !== strpos( $html, "<option value=\"letters\" selected" ), $html );
+check( 'fields on the generator page', 5 === substr_count( $html, 'name="flintccf[' ) && false !== strpos( $html, 'value="VIP"' ) && preg_match( '~<option (?=[^>]*selected)[^>]*value="letters"~', $html ), $html );
 ob_start();
 flintccf_page();
 $html = ob_get_clean();
