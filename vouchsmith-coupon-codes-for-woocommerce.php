@@ -214,7 +214,7 @@ function flintccf_fields( $format, $name ) {
 		'group'   => array(
 			'label'   => __( 'Hyphen after every', 'vouchsmith-coupon-codes-for-woocommerce' ),
 			'control' => $number( 'group', 0, 16 ),
-			'help'    => __( 'random characters. 0 for no hyphens. This applies to codes made in bulk.', 'vouchsmith-coupon-codes-for-woocommerce' ),
+			'help'    => __( 'random characters, in codes made in bulk. 0 for no hyphens.', 'vouchsmith-coupon-codes-for-woocommerce' ),
 		),
 		'suffix'  => array(
 			'label'   => __( 'Suffix', 'vouchsmith-coupon-codes-for-woocommerce' ),
@@ -298,8 +298,7 @@ function flintccf_page() {
 		<h1><?php esc_html_e( 'Coupon code format', 'vouchsmith-coupon-codes-for-woocommerce' ); ?></h1>
 		<?php settings_errors(); ?>
 		<p>
-			<?php esc_html_e( 'WooCommerce uses this format when you press "Generate coupon code" on a coupon.', 'vouchsmith-coupon-codes-for-woocommerce' ); ?>
-			<?php esc_html_e( 'Coupon Generator for WooCommerce starts from it too, and you can change it there for each batch.', 'vouchsmith-coupon-codes-for-woocommerce' ); ?>
+			<?php esc_html_e( 'For the "Generate coupon code" button and Coupon Generator for WooCommerce, where you can change it for each batch.', 'vouchsmith-coupon-codes-for-woocommerce' ); ?>
 		</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'flintccf' ); ?>

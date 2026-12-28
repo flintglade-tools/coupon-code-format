@@ -12,25 +12,16 @@ Choose the prefix, length and characters of the coupon codes WooCommerce makes, 
 
 == Description ==
 
-WooCommerce can make up a coupon code for you, but you can't choose what it looks like without writing code. This plugin adds a settings page where you set:
+Set what your coupon codes look like:
 
 * a prefix and a suffix, such as SPRING- at the start
-* how many random characters follow, from 4 to 32
-* which characters are used: letters and numbers without the ones people misread (0, O, 1, I, L), all letters and numbers, letters only, or numbers only
+* 4 to 32 random characters
+* letters and numbers without the ones people misread (0, O, 1, I, L), all letters and numbers, letters only, or numbers only
 * a hyphen after every few characters, for codes made in bulk
 
-= Where it applies =
+The format is used by the "Generate coupon code" button on WooCommerce's coupon page. It's also used by [Coupon Generator for WooCommerce](https://wordpress.org/plugins/coupon-generator-for-woocommerce/) by Jeroen Sormani, which makes many coupons at once. You can change it there for each batch, so one batch can start with VIP- and the next with SPRING-.
 
-* The "Generate coupon code" button on WooCommerce's own coupon page.
-* [Coupon Generator for WooCommerce](https://wordpress.org/plugins/coupon-generator-for-woocommerce/) by Jeroen Sormani, which makes many coupons at once. The same choices appear among its generator options, so each batch can have its own prefix. That plugin always makes codes like XXXX-XXXX-XXXX by itself.
-
-This plugin isn't made by or connected with WooCommerce or the author of Coupon Generator for WooCommerce.
-
-= No repeated codes =
-
-Codes made in bulk are checked against the coupons already in your store, so none is made twice. If there are too few short codes left for a batch, the plugin adds a character. The random characters come from PHP's cryptographically secure generator.
-
-The plugin sends nothing to any other site. Its only stored data is the format you choose, which is removed when you delete the plugin.
+Every code made in bulk is different from the coupons already in your store. When short codes run out, new ones get an extra character.
 
 == Installation ==
 
@@ -57,9 +48,9 @@ No. WooCommerce treats SPRING-7KQP and spring-7kqp as the same coupon.
 
 == Screenshots ==
 
-1. The settings page, with an example of a code.
-2. The same choices for one batch in Coupon Generator for WooCommerce.
-3. The "Generate coupon code" button on WooCommerce's coupon page.
+1. Choose the format of your coupon codes.
+2. Choose a format for one batch in Coupon Generator for WooCommerce.
+3. Press "Generate coupon code" on a coupon.
 
 == Changelog ==
 
