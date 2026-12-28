@@ -7,7 +7,10 @@ const fs = require('fs');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
   page.setDefaultTimeout(90000);
+  // WooCommerce sends the first visit to its setup guide.
+  await page.goto(site);
   await page.goto(site + 'admin.php?page=coupon-code-format');
+  await page.screenshot({ path: dir + '/first.png' });
   await page.fill('#flintccf_prefix', 'SPRING-');
   await page.fill('#flintccf_length', '8');
   await page.fill('#flintccf_group', '4');
