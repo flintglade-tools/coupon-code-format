@@ -43,6 +43,10 @@ The plugin sends nothing to any other site. Its only stored data is the format y
 
 No. It only affects new coupons.
 
+= Why are codes made in bulk in lowercase? =
+
+Coupon Generator for WooCommerce saves codes in lowercase. WooCommerce ignores case, so a customer can type VIP-UW27-RR35 or vip-uw27-rr35.
+
 = Why can't I use spaces or a percent sign in the prefix? =
 
 The bulk generator turns those into other characters when it saves the coupon, so the code you printed wouldn't match the one in the store. Letters, numbers, hyphens and underscores stay as they are.
