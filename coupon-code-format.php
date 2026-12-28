@@ -7,7 +7,7 @@
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
- * WC tested up to:   10.8
+ * WC tested up to:   11.4
  * Author:            Flintglade
  * Author URI:        https://flintglade.com/
  * License:           GPL-2.0-or-later
