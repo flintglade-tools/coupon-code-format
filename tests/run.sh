@@ -11,5 +11,5 @@ for i in $(seq 90); do
   sleep 2
   [ "$(curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:9473/wp-login.php)" = 200 ] && break
 done
-curl -sS -L -m 600 -w '\n(HTTP %{http_code}, %{size_download} bytes)\n' http://127.0.0.1:9473/wp-content/plugins/coupon-code-format-for-woocommerce/tests/test.php | tee "$out"
+curl -sS -L -b '' -m 600 -w '\n(HTTP %{http_code}, %{size_download} bytes)\n' http://127.0.0.1:9473/wp-content/plugins/coupon-code-format-for-woocommerce/tests/test.php | tee "$out"
 grep -q '^all passed$' "$out"
