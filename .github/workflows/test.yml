@@ -1,0 +1,25 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {wp: latest, php: '8.3'}
+          - {wp: latest, php: '8.5'}
+          - {wp: latest, php: '7.4'}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v6
+        with: {node-version: 22}
+      - run: npm install -g --no-audit --no-fund @wp-playground/cli
+      - run: tests/run.sh
+        env: {WP: '${{ matrix.wp }}', PHPV: '${{ matrix.php }}'}
