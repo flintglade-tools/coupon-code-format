@@ -5,6 +5,7 @@
  * Run inside WordPress with the three plugins active. Prints one line per check and "FAILED" if any is wrong.
  */
 require '/wordpress/wp-load.php';
+defined( 'FLINTCCF_TEST_SITE' ) && FLINTCCF_TEST_SITE || exit;
 $failed = 0;
 function check( $what, $ok, $detail = '' ) {
 	global $failed;
@@ -21,7 +22,7 @@ wp_set_current_user( 1 );
 function batch( $count, $fields, $slashed = true ) {
 	global $wpdb;
 	$last               = (int) $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" );
-	$_POST['form_data'] = http_build_query( array( 'number_of_coupons' => $count ) + ( null === $fields ? array() : array( 'flintccf' => $fields ) ) );
+	$_POST['form_data'] = http_build_query( array( 'number_of_coupons' => $count, 'generate_coupons_nonce' => wp_create_nonce( 'wccg_generate_coupons' ) ) + ( null === $fields ? array() : array( 'flintccf' => $fields ) ) );
 	wccg_generate_coupons( $count, array( 'number_of_coupons' => $count, 'excerpt' => '', 'coupon_amount' => '5', 'expiry_date' => '', 'minimum_amount' => '', 'maximum_amount' => '', 'customer_email' => '' ) );
 	return $wpdb->get_col( $wpdb->prepare( "SELECT post_title FROM $wpdb->posts WHERE post_type='shop_coupon' AND ID > %d", $last ) );
 }
@@ -42,7 +43,28 @@ update_option( FLINTCCF_OPTION, array( 'prefix' => 'VIP', 'length' => '10', 'cha
 $codes = batch( 5, null );
 check( 'saved format is used when the batch has none', ! all_match( $codes, '/^vip[a-z]{5}-[a-z]{5}$/' ), $codes );
 
-$wpdb->query( "DELETE FROM $wpdb->posts WHERE post_type='shop_coupon'" );
+// A custom format applies only to the manager's verified batch.
+$hook     = 'woocommerce_coupon_generator_random_coupon_code';
+$override = array( 'flintccf' => array( 'prefix' => 'BATCH-' ) );
+foreach ( array( 'missing' => null, 'wrong action' => wp_create_nonce( 'other' ), 'malformed' => array( 'x' ) ) as $case => $nonce ) {
+	$_POST['form_data'] = http_build_query( $override + array( 'generate_coupons_nonce' => $nonce ) );
+	check( "$case nonce uses the saved format", 0 === strpos( apply_filters( $hook, '' ), 'VIP' ) );
+}
+$_POST['form_data'] = array();
+check( 'non-string form uses the saved format', 0 === strpos( apply_filters( $hook, '' ), 'VIP' ) );
+$user_id = wp_insert_user( array( 'user_login' => 'batch-reader', 'user_pass' => wp_generate_password(), 'role' => 'subscriber' ) );
+wp_set_current_user( $user_id );
+$_POST['form_data'] = http_build_query( $override + array( 'generate_coupons_nonce' => wp_create_nonce( 'wccg_generate_coupons' ) ) );
+check( 'subscriber with valid nonce cannot override', 0 === strpos( apply_filters( $hook, '' ), 'VIP' ) );
+$manager_id = wp_insert_user( array( 'user_login' => 'batch-manager', 'user_pass' => wp_generate_password(), 'role' => 'shop_manager' ) );
+wp_set_current_user( $manager_id );
+check( 'another user’s nonce cannot override', 0 === strpos( apply_filters( $hook, '' ), 'VIP' ) );
+$_POST['form_data'] = http_build_query( $override + array( 'generate_coupons_nonce' => wp_create_nonce( 'wccg_generate_coupons' ) ) );
+check( 'shop manager can set the batch format', 0 === strpos( apply_filters( $hook, '' ), 'BATCH-' ) );
+wp_set_current_user( 1 );
+unset( $_POST['form_data'] );
+check( 'no form uses the saved format', 0 === strpos( apply_filters( $hook, '' ), 'VIP' ) );
+
 $start = microtime( true );
 $codes = array();
 for ( $i = 0; $i < 21; $i++ ) {

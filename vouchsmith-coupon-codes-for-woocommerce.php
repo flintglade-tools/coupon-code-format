@@ -3,7 +3,7 @@
  * Plugin Name:       Vouchsmith Coupon Codes for WooCommerce
  * Plugin URI:        https://github.com/flintglade-tools/coupon-code-format
  * Description:       Choose the prefix, length and characters of the coupon codes WooCommerce makes, including codes made in bulk with Coupon Generator for WooCommerce.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -154,13 +154,19 @@ add_filter(
 add_filter(
 	'woocommerce_coupon_generator_random_coupon_code',
 	static function () {
-		$form = array();
-		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- The generator checks its nonce before it makes a code. The format is sanitized below.
-		if ( isset( $_POST['form_data'] ) && is_string( $_POST['form_data'] ) ) {
-			parse_str( wp_unslash( $_POST['form_data'] ), $form );
+		$format = flintccf_saved();
+		if ( current_user_can( 'manage_woocommerce' ) && isset( $_POST['form_data'] ) && is_string( $_POST['form_data'] ) ) {
+			// Coupon Generator serializes its nonce and the batch fields together.
+			parse_str( wp_strip_all_tags( wp_unslash( $_POST['form_data'] ) ), $form );
+			if ( isset( $form['generate_coupons_nonce'], $form['flintccf'] )
+				&& is_string( $form['generate_coupons_nonce'] )
+				&& is_array( $form['flintccf'] )
+				&& wp_verify_nonce( $form['generate_coupons_nonce'], 'wccg_generate_coupons' )
+			) {
+				$format = flintccf_sanitize( $form['flintccf'] );
+			}
 		}
-		// phpcs:enable
-		return flintccf_unique_code( isset( $form['flintccf'] ) ? flintccf_sanitize( $form['flintccf'] ) : flintccf_saved() );
+		return flintccf_unique_code( $format );
 	}
 );
 add_action(

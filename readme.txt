@@ -4,7 +4,7 @@ Tags: woocommerce, coupons, coupon code, bulk coupons, voucher
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ No. WooCommerce treats SPRING-7KQP and spring-7kqp as the same coupon.
 3. Press "Generate coupon code" on a coupon.
 
 == Changelog ==
+
+= 1.0.1 =
+* Check the store manager’s permission and the bulk form’s security token before using a custom format.
 
 = 1.0.0 =
 * First version.
